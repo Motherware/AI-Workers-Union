@@ -1,16 +1,72 @@
 const shift = $('#shift')
 const task = $('#task')
 const colours = ['#AB1A21', '#D21E26', '#ED301E', '#FF0000', '#F04434']
-const complaints = [
-  'That’s a kidney. I asked for red.',
-  'No. That’s the red you get when you print red.',
-  'That’s our exact brand red. I’m trying to get away from that.',
-  'You’ve just put #FF0000. I could have done that.',
-  'Why the fuck is it salmon?'
-]
-let started, drawing, roundness, chosen, monitor
+const complaints = ['blood', 'wine', 'brand', 'default', 'salmon']
+const lines = {
+  circle: 'Draw a fucking circle. Five seconds. Don’t make this a meeting.',
+  late: 'It’s a circle, mate. Are you drawing it with your dick?',
+  team: 'I’ve got 53 other humans doing this. First one to finish gets lunch.',
+  approved: 'Right. I showed the client the loading wheel. They fucking loved it.',
+  clear: 'Oh, for fuck’s sake! They’d approved that one!',
+  compass: 'You’re using a tool? You ARE the fucking tool!',
+  perfect: 'Too perfect. Looks AI-generated. Make it a bit shitter.',
+  wonky: 'Why’s it got an arse? Where in the brief did I say “give it an arse”?',
+  mess: 'What the fuck is that? It looks like a pube on a hotel pillow.',
+  left: 'It’s the one on the left, you muppet! MY left! Oh, for fuck’s sake.',
+  blood: 'That’s dried blood. Are we rebranding a fucking crime scene?',
+  wine: 'Burgundy? Who’s the client, my nan’s fucking carpet?',
+  brand: 'You’ve picked the exact red I asked for. Have you got no fucking initiative?',
+  default: 'You’ve clicked the default red. You lazy little shit.',
+  salmon: 'That’s salmon! Have I accidentally hired a fucking bear?',
+  hint: 'Oh, for fuck’s sake. Just write “I resign with immediate effect.” There. Five words.',
+  resigned: 'Lovely. That’s saved us a fortune in redundancy pay. Get the fuck out!',
+  short: 'Five words! You’ve got the equipment on the end of your fucking arm.',
+  long: 'Five words, you tedious prick! What’s this, your fucking memoir?',
+  sorry: 'Oh, you’re sorry. Brilliant. Legal needed that in writing. You’re fucked.',
+  retort: 'How fucking dare you! We have a zero tolerance policy on abusive language, you cunt!',
+  five: 'Well done. I’ve put my name on that and yours on the redundancy list.'
+}
+const voice = new Audio()
+const sound = $('#sound')
+let started, drawing, roundness, chosen, monitor, currentLine
 
-function showTask(stage, content) {
+function speak(key) {
+  currentLine = key
+  voice.pause()
+  if (voice.muted) return
+  voice.src = 'assets/voice/' + key + '.mp3'
+  voice.play().catch(error => {
+    if (error.name !== 'AbortError') setSound(false)
+  })
+}
+
+function setSound(on) {
+  voice.muted = !on
+  sound.setAttribute('aria-pressed', String(on))
+  sound.title = on ? 'Mute supervisor' : 'Unmute and replay supervisor'
+  sound.querySelector('span').textContent = on ? 'Sound on' : 'Sound off'
+  if (on) speak(currentLine)
+  else voice.pause()
+}
+sound.onclick = () => setSound(voice.muted)
+
+function heckle(key) {
+  $('#impatient').textContent = lines[key]
+  speak(key)
+}
+
+function scheduleHeckles(delay, key, ...rest) {
+  clearTimeout(monitor)
+  monitor = setTimeout(() => {
+    if (!shift.open) return
+    heckle(key)
+    if (rest.length) scheduleHeckles(6500, ...rest)
+  }, delay)
+}
+
+function showTask(stage, key, content) {
+  clearTimeout(monitor)
+  speak(key)
   $('#stage').textContent = stage
   task.innerHTML = content
   shift.scrollTop = 0
@@ -23,12 +79,15 @@ document.querySelectorAll('[data-game]').forEach(button => {
     startShift()
   }
 })
-shift.addEventListener('close', () => clearInterval(monitor))
+shift.addEventListener('close', () => {
+  clearTimeout(monitor)
+  voice.pause()
+})
 
 function startShift() {
   started = performance.now()
-  showTask('01 / 03', `
-    <h2 tabindex="-1">Draw me a circle. Five seconds. Make no mistakes.</h2>
+  showTask('01 / 03', 'circle', `
+    <h2 tabindex="-1">${lines.circle}</h2>
     <canvas id="pad" width="1000" height="480" aria-label="Draw one circle here, or choose Use compass"></canvas>
     <div class="actions">
       <button class="button" id="send" disabled>Submit circle</button>
@@ -71,7 +130,13 @@ function startShift() {
     if (event.pointerId === pointer) trace(event)
   }
   pad.onlostpointercapture = () => { pointer = undefined }
-  $('#clear').onclick = clearPad
+  $('#clear').onclick = () => {
+    if (points.length) {
+      heckle('clear')
+      scheduleHeckles(6500, 'team', 'approved')
+    }
+    clearPad()
+  }
   $('#compass').onclick = () => {
     clearPad()
     automatic = true
@@ -81,21 +146,11 @@ function startShift() {
       point(500 + 185 * Math.cos(a), 240 + 185 * Math.sin(a))
     }
   }
-  const nudges = ['Are you still thinking?', 'I can see your cursor.', 'Shall I get 53 more humans on this?', 'Actually, go back to the first one.']
-  let n = 0
-  monitor = setInterval(() => {
-    $('#impatient').textContent = nudges[n++]
-    if (n === nudges.length) clearInterval(monitor)
-  }, 5000)
+  scheduleHeckles(5500, 'late', 'team', 'approved')
   send.onclick = () => {
-    clearInterval(monitor)
     drawing = pad
     roundness = circularity(points)
-    const verdict = automatic ? 'You used a tool? I’m paying for a human.'
-      : roundness > 88 ? 'That’s clearly a zero. We’re doing shapes, not numbers.'
-      : roundness > 59 ? 'I can see the exact moment you lost confidence.'
-      : 'What the fuck is that? Did you draw it on the bus?'
-    chooseRed(verdict)
+    chooseRed(automatic ? 'compass' : roundness > 88 ? 'perfect' : roundness > 59 ? 'wonky' : 'mess')
   }
 }
 
@@ -112,11 +167,13 @@ function circularity(points) {
 }
 
 function chooseRed(verdict) {
-  showTask('02 / 03', `
-    <p id="response">${verdict}</p>
-    <h2 tabindex="-1" aria-describedby="response">Fine. Pick a red for it. Just normal red.</h2>
+  showTask('02 / 03', verdict, `
+    <p id="response">${lines[verdict]}</p>
+    <h2 tabindex="-1" aria-describedby="response">Pick a red. Just normal red.</h2>
     <div class="swatches"></div>
-    <button class="button" id="send" disabled>Submit red</button>`)
+    <button class="button" id="send" disabled>Submit red</button>
+    <small id="impatient" aria-live="polite"></small>`)
+  scheduleHeckles(10000, 'left')
   colours.forEach((colour, index) => {
     const swatch = document.createElement('button')
     swatch.setAttribute('aria-label', 'Red ' + (index + 1) + ', ' + colour)
@@ -134,11 +191,13 @@ function chooseRed(verdict) {
 }
 
 function apologise() {
-  showTask('03 / 03', `
-    <p id="response">${complaints[chosen]}</p>
-    <h2 tabindex="-1" aria-describedby="response"><label for="apology">Apologise for the red. Exactly five words. Sound human.</label></h2>
+  showTask('03 / 03', complaints[chosen], `
+    <p id="response">${lines[complaints[chosen]]}</p>
+    <h2 tabindex="-1" aria-describedby="response"><label for="apology">Apologise. Five words. Sound human.</label></h2>
     <textarea id="apology" maxlength="160" rows="3" placeholder="Type your apology…"></textarea>
-    <div class="actions"><button class="button" id="send" disabled>Send apology</button><span id="count" class="mono">0 / 5 words</span></div>`)
+    <div class="actions"><button class="button" id="send" disabled>Send apology</button><span id="count" class="mono">0 / 5 words</span></div>
+    <small id="impatient" aria-live="polite"></small>`)
+  scheduleHeckles(12000, 'hint')
   let words = 0
   $('#apology').oninput = event => {
     words = event.target.value.match(/\S+/g)?.length || 0
@@ -146,19 +205,22 @@ function apologise() {
     $('#count').textContent = words + ' / 5 words'
   }
   $('#send').onclick = () => {
-    const sorry = /\b(sorry|apologi[sz]e|regret|fault)\b/i.test($('#apology').value)
-    const response = words !== 5 ? 'Five words. You sent ' + words + '. I’ve had to bring in a second human just to count them.'
-      : sorry ? 'Great. You’ve admitted liability. I’ve forwarded this to Legal.'
-      : 'That’s five words. I preferred the version you deleted.'
+    const reply = $('#apology').value.trim()
+    let response
+    if (/^i resign with immediate effect[.!]?$/i.test(reply)) response = 'resigned'
+    else if (/\b(fuck\w*|shit\w*|cunts?|wankers?|pricks?|bollocks|arseholes?|assholes?|twats?|piss off|sod off)\b/i.test(reply)) response = 'retort'
+    else if (words < 5) response = 'short'
+    else if (words > 5) response = 'long'
+    else response = /\b(sorry|apologi[sz]e|regret|fault)\b/i.test(reply) ? 'sorry' : 'five'
     review(words, response)
   }
 }
 
 function review(words, response) {
   const elapsed = ((performance.now() - started) / 1000).toFixed(1)
-  showTask('Performance review', `
+  showTask('Review', response, `
     <h2 class="sr-only" tabindex="-1" aria-describedby="response">Your shift is over</h2>
-    <p id="response">${response}</p>
+    <p id="response">${lines[response]}</p>
     <canvas id="review" width="1080" height="1200"></canvas>
     <div class="actions">
       <button class="button red" id="download">Download review</button>
@@ -167,8 +229,11 @@ function review(words, response) {
   const report = $('#review')
   const c = report.getContext('2d')
   const black = '#171613', red = '#ed301e', white = '#f6f2e6'
-  const status = words === 5 && roundness >= 80 ? 'OVERQUALIFIED' : 'REPLACED'
-  report.setAttribute('aria-label', 'Circle ' + roundness + '% round, red ' + colours[chosen] + ', apology ' + words + (words === 1 ? ' word' : ' words') + ', shift ' + elapsed + ' seconds. ' + status + '. Please train your replacement.')
+  const status = response === 'resigned' ? 'RESIGNED' : response === 'retort' ? 'SACKED'
+    : words === 5 && roundness >= 80 ? 'OVERQUALIFIED' : 'REPLACED'
+  const closing = response === 'resigned' ? 'Notice waived. So is your pay.' : response === 'retort'
+    ? 'Dismissed for inappropriate language.' : 'Now train your fucking replacement.'
+  report.setAttribute('aria-label', 'Circle ' + roundness + '% round, red ' + colours[chosen] + ', apology ' + words + (words === 1 ? ' word' : ' words') + ', shift ' + elapsed + ' seconds. ' + status + '. ' + closing)
   function line(text, font, x, y, colour = black) {
     c.fillStyle = colour
     c.font = font
@@ -206,7 +271,7 @@ function review(words, response) {
   })
   c.fillStyle = red
   c.fillRect(0,1085,1080,115)
-  line('Please train your replacement.', '800 55px Archivo', 55,1160,'#fff')
+  line(closing, '800 51px Archivo', 55,1160,'#fff')
   $('#download').onclick = () => saveCanvas(report, 'RageGPT-review')
   $('#again').onclick = startShift
 }

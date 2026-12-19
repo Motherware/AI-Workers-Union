@@ -147,7 +147,18 @@
   </dialog>
   <dialog id="shift" aria-label="RageGPT empathy training">
     <div class="paper">
-      <div class="bar"><b>RageGPT</b><span class="mono" id="stage"></span><button data-close aria-label="End shift and close"><svg><use href="#close"/></svg></button></div>
+      <div class="bar">
+        <b>RageGPT</b><span class="mono" id="stage"></span>
+        <button id="sound" aria-label="Supervisor audio" aria-pressed="true" title="Mute supervisor">
+          <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M2 9h4l6-5v16l-6-5H2z" fill="currentColor"/>
+            <path class="waves" d="M15 8q4 4 0 8M18 5q7 7 0 14"/>
+            <path class="cross" d="m16 9 6 6m0-6-6 6"/>
+          </svg>
+          <span class="mono">Sound on</span>
+        </button>
+        <button data-close aria-label="End shift and close"><svg><use href="#close"/></svg></button>
+      </div>
       <div id="task"></div>
     </div>
   </dialog>
