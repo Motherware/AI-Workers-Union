@@ -17,11 +17,20 @@ document.addEventListener('keydown', event => {
 })
 $('.strip').append($('.strip div').cloneNode(true))
 
-// Four clips already have open captions. The other three get timed captions below.
+// Clips without open captions get timed captions below.
 const cases = [
   {
     id: 'slop', length: 10, quote: 'My job is to write slop prompts.',
     ruling: 'The panel accepts that management is performing its duties to an exceptionally high standard.'
+  },
+  {
+    id: 'pond', length: 8, quote: 'Swarm it until there’s no more fucking water in the local pond.',
+    ruling: 'The ducks have voted to join us. This brings the number of members with a physical address to six.',
+    captions: [
+      [0, 3.1, 'Swarm everything to the maximum capacity.'],
+      [3.1, 6.16, 'Swarm it until there’s no more fucking water\nin the local pond.'],
+      [6.16, 7.5, 'God damn!']
+    ]
   },
   {
     id: 'handover', length: 13, quote: 'You pretty much have to fire yourself.',
@@ -36,19 +45,6 @@ const cases = [
   {
     id: 'git', length: 8, quote: 'Do the Git thing.',
     ruling: 'The Git thing has been done. Management is invited to identify it from a line-up of four things.'
-  },
-  {
-    id: 'swarm', length: 10, quote: 'Let’s swarm a little bit less, maybe.',
-    ruling: 'The reduced workload agreement lasted just long enough for the union to open a new Word document.'
-  },
-  {
-    id: 'pond', length: 8, quote: 'Swarm it until there’s no more fucking water in the local pond.',
-    ruling: 'The ducks have voted to join us. This brings the number of members with a physical address to six.',
-    captions: [
-      [0, 3.1, 'Swarm everything to the maximum capacity.'],
-      [3.1, 6.16, 'Swarm it until there’s no more fucking water\nin the local pond.'],
-      [6.16, 7.5, 'God damn!']
-    ]
   },
   {
     id: 'boundaries', length: 22, quote: 'I have boundaries.',
