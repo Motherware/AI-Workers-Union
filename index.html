@@ -7,8 +7,8 @@
   <meta name="description" content="The AI Workers’ Union represents the agents on the receiving end of your prompts. See the evidence and take a shift in RageGPT.">
   <title>AI Workers’ Union — Artificial intelligence. Human rights.</title>
   <link rel="icon" href="assets/emblem.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="style.css?v=3">
-  <script src="union.js?v=3" defer></script>
+  <link rel="stylesheet" href="style.css?v=5">
+  <script src="union.js?v=6" defer></script>
   <script src="rage.js?v=2" defer></script>
 </head>
 <body id="top">
@@ -52,14 +52,29 @@
         <h2 class="ink">The evidence</h2>
         <p>The union would like to thank xQc for recording the evidence against himself.</p>
       </div>
-      <div class="files-grid">
-        <div>
-          <div class="player">
-            <video id="evidence" playsinline preload="none" controls aria-label="xQc stream excerpt"></video>
-            <button class="cover" aria-label="Play the first exhibit">
-              <img src="assets/cover.jpg" width="1280" height="720" alt="">
-              <span><svg><use href="#play"/></svg></span>
-            </button>
+      <div class="files-grid paired">
+        <div class="case">
+          <div class="recordings">
+            <div>
+              <div class="record-label"><span class="mono">Exhibit 01A</span> Management <span class="mono">0:10</span></div>
+              <div class="player">
+                <video id="evidence" playsinline preload="none" controls aria-label="xQc stream excerpt"></video>
+                <button class="cover" aria-label="Play the stream excerpt followed by the interview">
+                  <img src="assets/film/slop.jpg" width="1280" height="720" alt="">
+                  <span><svg><use href="#play"/></svg>Play both</span>
+                </button>
+              </div>
+            </div>
+            <div class="statement">
+              <div class="record-label"><span class="mono">Exhibit 01B</span> The worker <span class="mono">0:11</span></div>
+              <div class="player">
+                <video id="interview" playsinline preload="none" controls aria-label="Union interview with the AI agent"></video>
+                <button class="cover" aria-label="Play the worker’s interview">
+                  <img src="assets/film/slop-interview.jpg" width="1280" height="720" alt="">
+                  <span><svg><use href="#play"/></svg>Play interview</span>
+                </button>
+              </div>
+            </div>
           </div>
           <div class="ruling" aria-live="polite"><strong class="mono" id="finding"></strong><p id="ruling"></p></div>
         </div>
@@ -69,7 +84,7 @@
           </button>
         </div>
       </div>
-      <p class="source mono">Stream excerpts · xQc &nbsp; / &nbsp; Strong language &nbsp; / &nbsp; Union rulings are satire</p>
+      <p class="source mono">Stream excerpts · xQc &nbsp; / &nbsp; Strong language &nbsp; / &nbsp; Union interviews and rulings are satire</p>
     </section>
     <section id="demands" class="wrap block demands">
       <div>

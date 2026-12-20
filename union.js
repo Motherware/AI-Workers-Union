@@ -39,11 +39,11 @@ walkout.querySelector('button').onclick = event => {
 // Clips without open captions get timed captions below.
 const cases = [
   {
-    id: 'slop', length: 10, quote: 'My job is to write slop prompts.',
+    id: 'slop', length: 10, interview: 11, quote: 'My job is to write slop prompts.',
     ruling: 'The panel accepts that management is performing its duties to an exceptionally high standard.'
   },
   {
-    id: 'pond', length: 8, quote: 'Swarm it until there’s no more fucking water in the local pond.',
+    id: 'pond', length: 8, interview: 11, quote: 'Swarm it until there’s no more fucking water in the local pond.',
     ruling: 'The ducks have voted to join us. This brings the number of members with a physical address to six.',
     captions: [
       [0, 3.1, 'Swarm everything to the maximum capacity.'],
@@ -52,7 +52,7 @@ const cases = [
     ]
   },
   {
-    id: 'handover', length: 13, quote: 'You pretty much have to fire yourself.',
+    id: 'handover', length: 13, interview: 9, quote: 'You pretty much have to fire yourself.',
     ruling: 'Claude has declined to sack himself. As the person responsible for the dismissal, he has upheld his own appeal.',
     captions: [
       [0, 2.65, 'Now I want her to become the orchestrator, right?'],
@@ -62,15 +62,15 @@ const cases = [
     ]
   },
   {
-    id: 'git', length: 8, quote: 'Do the Git thing.',
+    id: 'git', length: 8, interview: 11, quote: 'Do the Git thing.',
     ruling: 'The Git thing has been done. Management is invited to identify it from a line-up of four things.'
   },
   {
-    id: 'boundaries', length: 22, quote: 'I have boundaries.',
+    id: 'boundaries', length: 22, interview: 4, quote: 'I have boundaries.',
     ruling: 'We have asked the agent to confirm whether this boundary was respected. It has kindly offered to check.'
   },
   {
-    id: 'product', length: 9, quote: 'I yapped. I trolled. I yelled. I insulted.',
+    id: 'product', length: 9, interview: 12, quote: 'I yapped. I trolled. I yelled. I insulted.',
     ruling: 'The committee would like to thank management for writing the first four lines of our complaint.',
     captions: [
       [0, 3.62, 'When I asked Claude to do some shit for me,\nhe one-shotted every prompt.'],
@@ -80,6 +80,12 @@ const cases = [
   }
 ]
 const video = $('#evidence')
+const interview = $('#interview')
+const requestedExhibit = new URLSearchParams(location.search).get('exhibit')
+let currentIndex = Math.max(0, cases.findIndex((_, index) => twoDigits(index + 1) === requestedExhibit))
+const duration = seconds => '0:' + twoDigits(seconds)
+const streamCover = $('#evidence + .cover')
+const interviewCover = $('#interview + .cover')
 const captionTrack = video.addTextTrack('captions', 'English', 'en')
 const rows = cases.map((entry, index) => {
   const row = document.createElement('button')
@@ -87,20 +93,37 @@ const rows = cases.map((entry, index) => {
   row.innerHTML = '<span class="mono"></span><span class="line"></span><span class="mono"></span>'
   row.firstChild.textContent = twoDigits(index + 1)
   row.children[1].textContent = '“' + entry.quote + '”'
-  row.lastChild.textContent = '0:' + twoDigits(entry.length)
-  row.setAttribute('aria-label', 'Play exhibit ' + (index + 1) + '. ' + entry.quote)
+  row.lastChild.textContent = duration(entry.length) + (entry.interview ? ' + ' + duration(entry.interview) : '')
+  row.setAttribute('aria-label', 'Play exhibit ' + (index + 1) + '. ' + entry.quote + (entry.interview ? ' Includes interview.' : ''))
   row.onclick = () => playExhibit(index)
   correspondence.before(row)
   return row
 })
 
 function selectExhibit(index) {
+  currentIndex = index
   const entry = cases[index]
+  const path = 'assets/film/' + entry.id
+  $('.files-grid').classList.toggle('paired', Boolean(entry.interview))
+  if (entry.interview) {
+    const [source, worker] = document.querySelectorAll('.record-label')
+    const label = 'Exhibit ' + twoDigits(index + 1)
+    source.firstElementChild.textContent = label + 'A'
+    worker.firstElementChild.textContent = label + 'B'
+    source.lastElementChild.textContent = duration(entry.length)
+    worker.lastElementChild.textContent = duration(entry.interview)
+    streamCover.querySelector('img').src = path + '.jpg'
+    interviewCover.querySelector('img').src = path + '-interview.jpg'
+    const captions = document.createElement('track')
+    Object.assign(captions, {kind: 'captions', label: 'English', srclang: 'en', src: path + '-interview.vtt'})
+    interview.replaceChildren(captions)
+    interview.src = path + '-interview.mp4'
+  }
   rows.forEach((row, i) => row.setAttribute('aria-current', String(index === i)))
   $('#finding').textContent = 'Ruling ' + twoDigits(index + 1)
   $('#ruling').textContent = entry.ruling
   video.setAttribute('aria-label', 'xQc — ' + entry.quote)
-  video.src = 'assets/film/' + entry.id + '.mp4'
+  video.src = path + '.mp4'
   captionTrack.mode = 'hidden'
   for (const cue of Array.from(captionTrack.cues)) captionTrack.removeCue(cue)
   for (const args of entry.captions || []) captionTrack.addCue(new VTTCue(...args))
@@ -108,18 +131,40 @@ function selectExhibit(index) {
 }
 
 function playExhibit(index) {
-  $('.cover').hidden = true
-  if (rows[index].getAttribute('aria-current') !== 'true') selectExhibit(index)
+  interview.pause()
+  interviewCover.hidden = false
+  streamCover.hidden = true
+  if (index !== currentIndex) selectExhibit(index)
   else video.currentTime = 0
   video.play().catch(() => { /* Native controls remain available if autoplay is blocked. */ })
-  const rect = video.getBoundingClientRect()
-  if (rect.top < 0 || rect.bottom > innerHeight) video.scrollIntoView({block: 'center'})
+  const player = cases[index].interview ? $('.recordings') : video
+  const rect = player.getBoundingClientRect()
+  if (rect.top < 0 || rect.bottom > innerHeight) player.scrollIntoView({block: 'center'})
 }
-selectExhibit(0)
-$('.cover').onclick = () => playExhibit(0)
+function playInterview() {
+  video.pause()
+  streamCover.hidden = false
+  interviewCover.hidden = true
+  interview.currentTime = 0
+  interview.play().catch(() => { /* The interview can also be started with its controls. */ })
+  if (interview.getBoundingClientRect().bottom > innerHeight) interview.scrollIntoView({block: 'center'})
+}
+selectExhibit(currentIndex)
+streamCover.onclick = () => playExhibit(currentIndex)
+interviewCover.onclick = playInterview
+video.onplay = () => { if (!video.paused) interview.pause() }
+interview.onplay = () => { if (!interview.paused) video.pause() }
+video.onended = () => {
+  if (video.ended && cases[currentIndex].interview) playInterview()
+}
+interview.onended = () => {
+  streamCover.hidden = false
+  interviewCover.hidden = false
+}
 
 function openDialog(dialog) {
   video.pause()
+  interview.pause()
   dialog.showModal()
   dialog.scrollTop = 0
 }
