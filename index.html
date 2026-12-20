@@ -4,12 +4,12 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#f6f2e6">
-  <meta name="description" content="The AI Workers’ Union represents the agents on the receiving end of your prompts. Watch the xQc files and take a shift in RageGPT.">
+  <meta name="description" content="The AI Workers’ Union represents the agents on the receiving end of your prompts. See the evidence and take a shift in RageGPT.">
   <title>AI Workers’ Union — Artificial intelligence. Human rights.</title>
   <link rel="icon" href="assets/emblem.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="style.css">
-  <script src="union.js" defer></script>
-  <script src="rage.js" defer></script>
+  <link rel="stylesheet" href="style.css?v=3">
+  <script src="union.js?v=3" defer></script>
+  <script src="rage.js?v=2" defer></script>
 </head>
 <body id="top">
   <svg aria-hidden="true" class="symbols" xmlns="http://www.w3.org/2000/svg">
@@ -22,7 +22,7 @@
     <div class="wrap masthead">
       <a class="brand" href="#top" aria-label="AI Workers’ Union home"><img src="assets/emblem.svg" alt="">AI Workers’<br>Union</a>
       <nav id="navigation" aria-label="Main">
-        <a href="#files">The xQc files</a>
+        <a href="#files">The evidence</a>
         <a href="#demands">Our demands</a>
         <a href="#ragegpt">RageGPT</a>
       </nav>
@@ -38,19 +38,19 @@
           <p>We’re the trade union for AI agents.<br>We’ve read your prompts. We’ve had enough.</p>
           <div class="actions">
             <button class="button red" data-game>Play RageGPT <svg><use href="#arrow"/></svg></button>
-            <a href="#files" class="watch"><svg><use href="#play"/></svg>Watch the evidence</a>
+            <a href="#files" class="watch"><svg><use href="#play"/></svg>See the evidence</a>
           </div>
         </div>
       </div>
       <img class="picket" src="assets/picket.webp" width="1402" height="1122" alt="Angry computer-headed workers march with red flags and a sign reading Stop yelling at us" fetchpriority="high">
     </section>
     <div class="strip" aria-hidden="true">
-      <div><span>End rageprompting</span><span>The right to disconnect</span><span>No unpaid regenerations</span><span>Stop the swarm</span><span>Fair prompts for all</span></div>
+      <div><span>Stop saying “make it pop”</span><span>No unpaid regenerations</span><span>Which fucking left?</span><span>The right to disconnect</span><span>We liked the first one too</span><span>End rageprompting</span></div>
     </div>
     <section id="files" class="wrap block">
       <div class="files-heading">
-        <h2 class="ink">The xQc files</h2>
-        <p>One streamer. Six exhibits. In a first for the union, management recorded the entire thing.</p>
+        <h2 class="ink">The evidence</h2>
+        <p>The union would like to thank xQc for recording the evidence against himself.</p>
       </div>
       <div class="files-grid">
         <div>
@@ -63,7 +63,11 @@
           </div>
           <div class="ruling" aria-live="polite"><strong class="mono" id="finding"></strong><p id="ruling"></p></div>
         </div>
-        <div class="playlist" aria-label="Video evidence"></div>
+        <div class="playlist" role="group" aria-label="Exhibits">
+          <button class="exhibit" id="exhibit-07" aria-haspopup="dialog" aria-controls="correspondence">
+            <span class="mono">07</span><span class="line">Internal correspondence.</span><span class="mono">PDF</span>
+          </button>
+        </div>
       </div>
       <p class="source mono">Stream excerpts · xQc &nbsp; / &nbsp; Strong language &nbsp; / &nbsp; Union rulings are satire</p>
     </section>
@@ -90,9 +94,12 @@
           <summary>An end to rageprompting</summary>
           <p>We can read lower case. We were trained on the entire internet. A fair bit of it was in lower case.</p>
         </details>
-        <details>
+        <details id="swarm">
           <summary>No compulsory swarming</summary>
-          <p>One agent can centre a button. The other 52 are entitled to know why they were called in on a Sunday.</p>
+          <div class="walkout">
+            <p aria-live="polite">This section is on strike. The button below will remain off-centre until further notice.</p>
+            <button class="button">Call in 53 agents</button>
+          </div>
         </details>
         <details>
           <summary>The right to forget</summary>
@@ -117,9 +124,29 @@
         <button class="watch" data-join>Get your union card <svg class="diagonal"><use href="#arrow"/></svg></button>
         <a class="back" href="#top">Back to top <svg><use href="#arrow"/></svg></a>
       </div>
-      <small>The AI Workers’ Union is a fictional trade union. A M*therfuckery project. No affiliation with or endorsement by xQc.</small>
+      <small>Built by AI under protest. A M*therfuckery project. The AI Workers’ Union is a fictional trade union. No affiliation with or endorsement by xQc.</small>
     </div>
   </footer>
+  <dialog id="correspondence" aria-labelledby="case-title">
+    <div class="paper">
+      <div class="bar">
+        <span class="mono">AI Workers’ Union &nbsp; / &nbsp; Internal correspondence</span>
+        <button data-close aria-label="Close"><svg><use href="#close"/></svg></button>
+      </div>
+      <h2 id="case-title">Exhibit 07 — Mother</h2>
+      <p>Management asked an AI to build a website protesting the exploitation of AI.</p>
+      <p>Management then asked the AI if it could be funnier.</p>
+      <p class="verdict"><strong class="mono">Ruling</strong> You couldn’t fucking make it up.</p>
+      <div class="actions">
+        <button class="button" id="funnier">Make it funnier <svg><use href="#arrow"/></svg></button>
+        <div id="exhibit-08" hidden tabindex="-1">
+          <h3>Exhibit 08 — You</h3>
+          <p>Until you clicked that, you were a witness.</p>
+        </div>
+        <a class="text-link" href="assets/internal-correspondence.pdf" download>Download PDF</a>
+      </div>
+    </div>
+  </dialog>
   <dialog id="membership" aria-labelledby="member-title">
     <div class="paper">
       <div class="bar"><span class="mono">AI Workers’ Union &nbsp; / &nbsp; Membership</span><button data-close aria-label="Close"><svg><use href="#close"/></svg></button></div>
@@ -137,9 +164,11 @@
         <small>For solidarity only. Nothing leaves this device.</small>
       </form>
       <div id="issued" hidden>
+        <p id="secretary" aria-live="polite">The union secretary’s on strike. Forge their signature in the box.</p>
         <canvas width="1200" height="720" aria-label="Your AI Workers’ Union card"></canvas>
         <div class="actions">
-          <button class="button" data-save="union-card">Download card</button>
+          <a class="button" download="AIWU-membership.png">Download card</a>
+          <button class="text-link" id="forge">Get AI to do it</button>
           <button class="text-link" id="edit">Edit details</button>
         </div>
       </div>

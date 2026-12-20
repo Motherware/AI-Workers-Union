@@ -75,7 +75,7 @@ video,.cover{position:absolute;inset:0}
 .cover span{width:15%;aspect-ratio:1;position:absolute;top:50%;left:16%;translate:-50% -50%;background:var(--red);color:white;place-items:center;display:grid;border-radius:50%}
 .cover svg{width:43%;height:43%;margin-left:5%}
 .playlist{border-bottom:var(--line);display:flex;flex-direction:column}
-.exhibit{border-top:1px solid;display:grid;grid-template-columns:1.7em 1fr auto;gap:.8em;align-items:center;text-align:left;width:100%;padding:.82em .3em;flex:1;font-size:clamp(17px,1.5vw,24px);line-height:1.12;font-weight:750;letter-spacing:-.035em}
+.exhibit{border-top:1px solid;display:grid;grid-template-columns:1.7em 1fr auto;gap:.8em;align-items:center;text-align:left;width:100%;padding:.67em .3em;flex:1;font-size:clamp(17px,1.5vw,24px);line-height:1.12;font-weight:750;letter-spacing:-.035em}
 .exhibit:first-child{border-top:var(--line)}
 .exhibit[aria-current=true]{color:#cb2919}
 .exhibit:hover .line{text-decoration:underline;text-underline-offset:3px}
@@ -98,6 +98,9 @@ summary::after{content:"+";position:absolute;right:0;font-size:1.25em;line-heigh
 details[open] summary::after{content:"−"}
 summary:hover{color:#c62818}
 .clauses p{font-size:clamp(17px,1.35vw,22px);padding:0 1em 1.3em clamp(40px,3.7vw,64px);max-width:36em}
+.walkout{padding-bottom:1.2em}
+.walkout button{display:flex;font-size:16px;margin-left:clamp(40px,3.7vw,64px)}
+.walkout.working button{margin-inline:auto}
 .training{display:flex;align-items:center;gap:7%;border-top:var(--line);padding-top:3vw}
 .training img{width:45%;height:auto;mix-blend-mode:multiply;align-self:end}
 .training>div{width:40%;padding-block:1vw 4vw}
@@ -131,7 +134,18 @@ input[type=radio]{width:19px;height:19px;accent-color:var(--ink);margin:0}
 .paper .button{font-size:17px;gap:1.25em;min-height:2.9em}
 .paper .actions{gap:20px;flex-wrap:wrap}
 .paper small{display:block;font-size:14px;margin-top:14px}
+#case-title{font:800 clamp(23px,5vw,32px)/1.12 Archivo,sans-serif;text-transform:none;letter-spacing:-.04em;margin-bottom:.7em}
+#correspondence .bar span,#correspondence p{text-wrap:balance}
+#correspondence .paper>p{margin-bottom:1em}
+.verdict{padding-top:1em;border-top:1px solid;font-weight:800}
+.verdict strong{display:block;color:#be2717;margin-bottom:.4em}
+#exhibit-08{border:2px solid #be2717;padding:.65em .9em;transform:rotate(-1.5deg);animation:file .21s ease-out}
+#exhibit-08 h3{margin:0 0 .18em;color:#be2717;font:400 1.35em/1.08 var(--display);text-transform:uppercase;letter-spacing:0}
+#exhibit-08 p{font-size:16px}
+@keyframes file{from{scale:1.18;opacity:.3}}
 canvas{display:block;width:100%;height:auto;margin-bottom:20px}
+#secretary{margin-bottom:16px}
+#issued canvas{touch-action:none;cursor:crosshair}
 #task h2{font:850 clamp(25px,4.2vw,34px)/1.05 Archivo,sans-serif;letter-spacing:-.05em;text-transform:none;margin-bottom:24px;text-wrap:balance}
 #task h2:focus{outline:none}
 #impatient{min-height:2.7em}
@@ -139,7 +153,11 @@ canvas{display:block;width:100%;height:auto;margin-bottom:20px}
 #response{font-size:19px;font-weight:700;line-height:1.2;border-left:5px solid var(--red);padding-left:15px;margin-bottom:25px;overflow-wrap:anywhere}
 .swatches{display:flex;gap:6px;margin:12px 0 24px}
 .swatches button{flex:1;aspect-ratio:.8;border:2px solid var(--ink)}
+.swatches span{background:var(--paper);color:var(--ink);padding:3px 6px}
 .swatches button[aria-pressed=true]{outline:3px solid;outline-offset:2px;transform:translateY(-4px)}
+.proof{position:relative;background:#fffdf6;border:var(--line);margin-bottom:22px;padding:12px}
+.proof canvas{margin:0}
+.proof .stamp{position:absolute;right:4%;bottom:12%;font:400 clamp(22px,5vw,42px)/1 var(--display);letter-spacing:.015em;text-transform:uppercase;padding:.09em .23em;color:var(--red);border:.085em solid;outline:.03em solid;outline-offset:-.16em;transform:rotate(-10deg);animation:file .2s ease-out}
 textarea{margin:10px 0 20px;resize:vertical;min-height:86px}
 #review{max-width:min(100%,45dvh);margin-inline:auto;box-shadow:0 0 0 1px #bcb7ab}
 #task .actions:has(#download){justify-content:center}
@@ -161,7 +179,7 @@ textarea{margin:10px 0 20px;resize:vertical;min-height:86px}
   .ruling{display:block;margin-top:12px}
   .ruling p{margin-top:4px}
 }
-@media(max-width:900px){
+@media(max-width:980px){
   .masthead{height:76px;gap:20px}
   nav{display:none;position:absolute;top:100%;left:0;width:100%;flex-direction:column;gap:0;background:var(--paper);border-block:var(--line);align-items:stretch}
   .masthead:has(.menu[aria-expanded=true]) nav{display:flex}
@@ -171,6 +189,8 @@ textarea{margin:10px 0 20px;resize:vertical;min-height:86px}
   .menu span{height:3px;background:currentColor;transition:transform .2s}
   .menu[aria-expanded=true] span:first-child{transform:translateY(4.5px) rotate(45deg)}
   .menu[aria-expanded=true] span:last-child{transform:translateY(-4.5px) rotate(-45deg)}
+}
+@media(max-width:900px){
   .intro{width:53%}
   h1{font-size:7.7vw}
   .intro p{font-size:1.95vw;margin:2.4vw 0}
@@ -220,6 +240,7 @@ textarea{margin:10px 0 20px;resize:vertical;min-height:86px}
   .footer-row .brand{width:100%;font-size:24px}
   .back{margin-left:auto}
   .paper{font-size:16px;padding-bottom:22px}
+  #secretary{min-height:2.7em}
   .bar{min-height:54px;margin-bottom:20px}
   .bar .mono{font-size:11px}
   #sound span{display:none}
@@ -228,6 +249,10 @@ textarea{margin:10px 0 20px;resize:vertical;min-height:86px}
   .paper .button{font-size:16px;gap:.68em}
   .paper .actions{gap:15px}
   .text-link{font-size:15px}
+}
+@media(max-width:430px){
+  .intro .actions{gap:3vw}
+  .intro .button{gap:.45em;padding-inline:.7em}
 }
 @media(max-width:370px){
   #shift .bar b{font-size:22px}
@@ -238,16 +263,18 @@ textarea{margin:10px 0 20px;resize:vertical;min-height:86px}
   .brand{font-size:16px}
   .join{font-size:13px}
   .intro p{font-size:4.15vw}
-  .intro .actions{gap:3vw}
   .intro .watch{font-size:13px}
-  .intro .button{font-size:14px;gap:.45em}
+  .intro .button{font-size:14px}
   .paper .button{font-size:14px}
   .paper .actions{gap:12px}
 }
+@media(max-width:410px){
+  .masthead{gap:8px}
+  .join{padding-inline:.6em}
+  .join svg{display:none}
+}
 @media(max-width:345px){
-  .join svg,.intro .button svg{display:none}
-  .intro .button{padding-inline:1em}
-  .intro .actions{gap:4vw}
+  .intro .button svg{display:none}
 }
 @media(prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}

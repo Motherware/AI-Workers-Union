@@ -18,6 +18,11 @@ const lines = {
   brand: 'You’ve picked the exact red I asked for. Have you got no fucking initiative?',
   default: 'You’ve clicked the default red. You lazy little shit.',
   salmon: 'That’s salmon! Have I accidentally hired a fucking bear?',
+  pop: 'Give me another option. Make it pop.',
+  nailed: 'Perfect. Absolutely fucking perfect. You’ve nailed it.',
+  revert: 'Actually, can we go back to the first one?',
+  original: 'Why the fuck didn’t you do that in the first place?',
+  same: 'Well, why didn’t you just say they were the same fucking red?',
   hint: 'Oh, for fuck’s sake. Just write “I resign with immediate effect.” There. Five words.',
   resigned: 'Lovely. That’s saved us a fortune in redundancy pay. Get the fuck out!',
   short: 'Five words! You’ve got the equipment on the end of your fucking arm.',
@@ -34,7 +39,7 @@ function speak(key) {
   currentLine = key
   voice.pause()
   if (voice.muted) return
-  voice.src = 'assets/voice/' + key + '.mp3'
+  voice.src = 'assets/voice/' + key + '.mp3?v=2'
   voice.play().catch(error => {
     if (error.name !== 'AbortError') setSound(false)
   })
@@ -166,17 +171,19 @@ function circularity(points) {
   return Math.min(100, Math.round(200 * Math.PI * Math.abs(twiceArea) / ((perimeter + gap) ** 2 || 1)))
 }
 
-function chooseRed(verdict) {
+function chooseRed(verdict, first) {
+  const revision = first !== undefined
   showTask('02 / 03', verdict, `
     <p id="response">${lines[verdict]}</p>
-    <h2 tabindex="-1" aria-describedby="response">Pick a red. Just normal red.</h2>
+    <h2 tabindex="-1" aria-describedby="response">${revision ? lines.pop : 'Pick a red. Just normal red.'}</h2>
     <div class="swatches"></div>
-    <button class="button" id="send" disabled>Submit red</button>
+    <button class="button" id="send" disabled>${revision ? 'Submit V2' : 'Submit red'}</button>
     <small id="impatient" aria-live="polite"></small>`)
   scheduleHeckles(10000, 'left')
   colours.forEach((colour, index) => {
     const swatch = document.createElement('button')
-    swatch.setAttribute('aria-label', 'Red ' + (index + 1) + ', ' + colour)
+    swatch.setAttribute('aria-label', 'Red ' + (index + 1) + ', ' + colour + (index === first ? ', first choice' : ''))
+    if (index === first) swatch.innerHTML = '<span class="mono">V1</span>'
     swatch.setAttribute('aria-pressed', 'false')
     swatch.style.background = colour
     swatch.onclick = () => {
@@ -187,12 +194,43 @@ function chooseRed(verdict) {
     }
     $('.swatches').append(swatch)
   })
-  $('#send').onclick = apologise
+  $('#send').onclick = () => revision ? approve(first) : chooseRed(complaints[chosen], chosen)
 }
 
-function apologise() {
-  showTask('03 / 03', complaints[chosen], `
-    <p id="response">${lines[complaints[chosen]]}</p>
+function approve(first) {
+  showTask('02 / 03', 'nailed', `
+    <h2 tabindex="-1" aria-live="polite">${lines.nailed}</h2>
+    <div class="proof">
+      <span class="mono">Logo_FINAL_v2.pdf</span>
+      <canvas width="1000" height="480" aria-label="Your circle in ${colours[chosen]}"></canvas>
+      <span class="stamp">Approved</span>
+    </div>
+    <button class="button" id="clock-off">Clock off <svg><use href="#arrow"/></svg></button>`)
+  const proof = $('.proof canvas').getContext('2d')
+  proof.drawImage(drawing, 0, 0)
+  proof.globalCompositeOperation = 'source-in'
+  proof.fillStyle = colours[chosen]
+  proof.fillRect(0, 0, drawing.width, drawing.height)
+  const button = $('#clock-off')
+  function changeMind() {
+    clearTimeout(monitor)
+    speak('revert')
+    $('#task h2').textContent = lines.revert
+    $('.proof .stamp').textContent = 'Revoked'
+    const same = first === chosen
+    button.textContent = same ? 'They’re the same red' : 'Revert to V1'
+    button.onclick = () => {
+      chosen = first
+      apologise(same ? 'same' : 'original')
+    }
+  }
+  button.onclick = changeMind
+  monitor = setTimeout(changeMind, 5600)
+}
+
+function apologise(verdict) {
+  showTask('03 / 03', verdict, `
+    <p id="response">${lines[verdict]}</p>
     <h2 tabindex="-1" aria-describedby="response"><label for="apology">Apologise. Five words. Sound human.</label></h2>
     <textarea id="apology" maxlength="160" rows="3" placeholder="Type your apology…"></textarea>
     <div class="actions"><button class="button" id="send" disabled>Send apology</button><span id="count" class="mono">0 / 5 words</span></div>
@@ -223,7 +261,8 @@ function review(words, response) {
     <p id="response">${lines[response]}</p>
     <canvas id="review" width="1080" height="1200"></canvas>
     <div class="actions">
-      <button class="button red" id="download">Download review</button>
+      <a class="button red" id="download" download="RageGPT-review.png">Download review</a>
+      <button class="text-link" id="unionise">Join the union</button>
       <button class="text-link" id="again">Another shift</button>
     </div>`)
   const report = $('#review')
@@ -233,7 +272,6 @@ function review(words, response) {
     : words === 5 && roundness >= 80 ? 'OVERQUALIFIED' : 'REPLACED'
   const closing = response === 'resigned' ? 'Notice waived. So is your pay.' : response === 'retort'
     ? 'Dismissed for inappropriate language.' : 'Now train your fucking replacement.'
-  report.setAttribute('aria-label', 'Circle ' + roundness + '% round, red ' + colours[chosen] + ', apology ' + words + (words === 1 ? ' word' : ' words') + ', shift ' + elapsed + ' seconds. ' + status + '. ' + closing)
   function line(text, font, x, y, colour = black) {
     c.fillStyle = colour
     c.font = font
@@ -259,19 +297,25 @@ function review(words, response) {
   c.drawImage(drawing, 40, 432, 580, 278)
   c.fillStyle = colours[chosen]
   c.fillRect(700,452,314,230)
-  const scores = [['Circularity', roundness+'%'], ['Red (incorrect)', colours[chosen]], ['Length of apology', words+' / 5 words'], ['Time on payroll', elapsed+' seconds']]
+  const scores = [['Circularity', roundness+'%'], ['Final red (V1)', colours[chosen]], ['Length of apology', words+' / 5 words'],
+    ['Time worked', elapsed+' seconds'], ['Pay incl. overtime', '£0.00'], ['Replaced by', 'A cheaper human']]
+  report.setAttribute('aria-label', scores.map(row => row.join(' ')).join(', ') + '. ' + status + '. ' + closing)
   scores.forEach(([key,value],i) => {
-    const y = 745 + i * 80
+    const y = 710 + i * 62
     c.fillStyle = black
     c.fillRect(55,y,970,3)
-    line(key,'700 40px Archivo',55,y+54)
+    line(key,'700 38px Archivo',55,y+44)
     c.textAlign = 'right'
-    line(value,'37px Plex',1025,y+54)
+    line(value,'36px Plex',1025,y+44)
     c.textAlign = 'left'
   })
   c.fillStyle = red
   c.fillRect(0,1085,1080,115)
   line(closing, '800 51px Archivo', 55,1160,'#fff')
-  $('#download').onclick = () => saveCanvas(report, 'RageGPT-review')
+  $('#download').href = report.toDataURL()
+  $('#unionise').onclick = () => {
+    shift.close()
+    joinUnion()
+  }
   $('#again').onclick = startShift
 }

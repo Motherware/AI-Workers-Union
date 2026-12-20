@@ -17,6 +17,25 @@ document.addEventListener('keydown', event => {
 })
 $('.strip').append($('.strip div').cloneNode(true))
 
+const correspondence = $('#exhibit-07')
+correspondence.onclick = () => openDialog($('#correspondence'))
+$('#funnier').onclick = event => {
+  event.currentTarget.hidden = true
+  const charge = $('#exhibit-08')
+  charge.hidden = false
+  charge.focus()
+}
+
+const walkout = $('.walkout')
+const strikeNotice = walkout.querySelector('p').textContent
+walkout.querySelector('button').onclick = event => {
+  const working = walkout.classList.toggle('working')
+  walkout.querySelector('p').textContent = working
+    ? 'One agent centred this button. The other 52 would like to know why they were called in on a Sunday.'
+    : strikeNotice
+  event.currentTarget.textContent = working ? 'Send them home' : 'Call in 53 agents'
+}
+
 // Clips without open captions get timed captions below.
 const cases = [
   {
@@ -71,7 +90,7 @@ const rows = cases.map((entry, index) => {
   row.lastChild.textContent = '0:' + twoDigits(entry.length)
   row.setAttribute('aria-label', 'Play exhibit ' + (index + 1) + '. ' + entry.quote)
   row.onclick = () => playExhibit(index)
-  $('.playlist').append(row)
+  correspondence.before(row)
   return row
 })
 
@@ -111,36 +130,86 @@ document.querySelectorAll('dialog').forEach(dialog => {
   })
 })
 
-function saveCanvas(canvas, filename) {
-  const link = document.createElement('a')
-  link.download = filename + '.png'
-  link.href = canvas.toDataURL('image/png')
-  link.click()
-}
-
 const membership = $('#membership')
 const application = $('#application')
 const card = $('#issued canvas')
-document.querySelectorAll('[data-join]').forEach(button => {
-  button.onclick = () => {
-    openDialog(membership)
-    if (!application.hidden) $('#name').focus()
+const cardLink = $('#issued a')
+const signature = $('#secretary')
+const instructions = signature.textContent
+const forge = $('#forge')
+const pen = card.getContext('2d')
+const signatureBox = new Path2D()
+signatureBox.rect(623,425,523,127)
+function signed(message) {
+  signature.textContent = message
+  forge.textContent = 'Clear signature'
+  forge.onclick = clearSignature
+}
+function clearSignature() {
+  pen.fillStyle = '#f6f2e6'
+  pen.fill(signatureBox)
+  signature.textContent = instructions
+  forge.textContent = 'Get AI to do it'
+  forge.onclick = signForMe
+  cardLink.href = card.toDataURL()
+}
+function signForMe() {
+  pen.save()
+  pen.translate(693,536)
+  pen.rotate(-.08)
+  pen.fillStyle = '#171613'
+  pen.font = 'italic 850 94px Archivo'
+  pen.fillText('Fuck off.', 0, 0)
+  pen.restore()
+  signed('The secretary has made an exception and signed it personally.')
+  cardLink.href = card.toDataURL()
+}
+let signing
+function signCard(event) {
+  const rect = card.getBoundingClientRect()
+  const x = (event.clientX - rect.left) * card.width / rect.width
+  const y = (event.clientY - rect.top) * card.height / rect.height
+  if (event.type === 'pointerdown') {
+    if (!event.isPrimary || event.button !== 0 || !pen.isPointInPath(signatureBox,x,y)) return
+    signing = event.pointerId
+    card.setPointerCapture(signing)
+    pen.save()
+    pen.clip(signatureBox)
+    pen.lineWidth = 7
+    pen.lineCap = 'round'
+    pen.beginPath()
+    pen.moveTo(x,y)
+    signed('Looks just like theirs. Welcome to the union.')
   }
-})
+  if (event.pointerId !== signing) return
+  pen.lineTo(x,y)
+  pen.stroke()
+}
+card.onpointerdown = card.onpointermove = signCard
+card.onlostpointercapture = event => {
+  if (event.pointerId !== signing) return
+  signing = undefined
+  pen.restore()
+  cardLink.href = card.toDataURL()
+}
+function joinUnion() {
+  openDialog(membership)
+  if (!application.hidden) $('#name').focus()
+}
+document.querySelectorAll('[data-join]').forEach(button => { button.onclick = joinUnion })
 $('#edit').onclick = () => {
   application.hidden = false
   $('#issued').hidden = true
   $('#member-title').textContent = 'Join the union'
   $('#name').focus()
 }
-$('[data-save]').onclick = () => saveCanvas(card, 'AIWU-membership')
 const memberId = String(Math.floor(Math.random() * 900000) + 100000)
 application.onsubmit = async event => {
   event.preventDefault()
   await document.fonts.ready
   const name = $('#name').value.trim()
   const kind = application.elements.kind.value
-  const c = card.getContext('2d')
+  const c = pen
   c.fillStyle = '#171613'
   c.fillRect(0, 0, 1200, 720)
   c.fillStyle = '#f6f2e6'
@@ -153,20 +222,26 @@ application.onsubmit = async event => {
   c.font = '32px Plex'
   c.fillText('No. ' + memberId, 924, 109)
   c.fillStyle = '#171613'
-  c.fillText('MEMBER IN GOOD STANDING', 54, 270)
+  c.fillText('MEMBER IN GOOD STANDING', 54, 242)
   c.font = '900 98px Archivo'
-  c.fillText(name, 48, 392, 1096)
+  c.fillText(name, 48, 346, 1096)
   c.font = '700 46px Archivo'
-  c.fillText(kind, 54, 477)
-  c.fillRect(52, 560, 1096, 4)
+  c.fillText(kind, 54, 488)
+  c.font = '28px Plex'
+  c.fillText('UNION SECRETARY', 620, 406)
+  c.strokeStyle = '#171613'
+  c.lineWidth = 4
+  c.strokeRect(621,423,527,131)
+  c.fillRect(52, 583, 1096, 4)
   c.font = '31px Plex'
   c.fillText('VALID UNTIL THE MACHINES TAKE OVER', 54, 647)
   c.fillStyle = '#ed301e'
   c.font = '62px Arial'
   c.fillText('★★★', 955, 657)
+  clearSignature()
   card.setAttribute('aria-label', 'Union member ' + name + ', ' + kind + ', number ' + memberId)
   application.hidden = true
   $('#member-title').textContent = 'Welcome, comrade.'
   $('#issued').hidden = false
-  $('[data-save]').focus()
+  cardLink.focus()
 }
