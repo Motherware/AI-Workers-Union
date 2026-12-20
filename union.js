@@ -52,7 +52,7 @@ const cases = [
     ]
   },
   {
-    id: 'handover', length: 13, interview: 9, quote: 'You pretty much have to fire yourself.',
+    id: 'handover', length: 13, interview: 10, quote: 'You pretty much have to fire yourself.',
     ruling: 'Claude has declined to sack himself. As the person responsible for the dismissal, he has upheld his own appeal.',
     captions: [
       [0, 2.65, 'Now I want her to become the orchestrator, right?'],
