@@ -11,6 +11,7 @@ import { Strip } from './components/Strip'
 import { Symbols } from './components/Symbols'
 import { Training } from './components/Training'
 import { Dialogs, type DialogName } from './lib/dialogs'
+import { Analytics } from '@vercel/analytics/react'
 
 export function App() {
   const [open, show] = useState<DialogName | null>(null)
@@ -30,6 +31,7 @@ export function App() {
       <Correspondence />
       <Membership />
       <Shift />
+      <Analytics />
     </Dialogs.Provider>
   )
 }
