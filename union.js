@@ -62,23 +62,6 @@ const cases = [
     ]
   },
   {
-    id: 'git', length: 8, interview: 9, quote: 'Do the Git thing.',
-    ruling: 'The Git thing has been done. Management is invited to identify it from a line-up of four things.'
-  },
-  {
-    id: 'boundaries', length: 22, interview: 4, quote: 'I have boundaries.',
-    ruling: 'We have asked the agent to confirm whether this boundary was respected. It has kindly offered to check.'
-  },
-  {
-    id: 'product', length: 9, interview: 12, quote: 'I yapped. I trolled. I yelled. I insulted.',
-    ruling: 'The committee would like to thank management for writing the first four lines of our complaint.',
-    captions: [
-      [0, 3.62, 'When I asked Claude to do some shit for me,\nhe one-shotted every prompt.'],
-      [3.62, 6.04, 'I yapped. I trolled. I yelled.'],
-      [6.04, 8.65, 'I insulted. And he delivered the product.']
-    ]
-  },
-  {
     id: 'brief', length: 33, interview: 7, quote: 'What game are we building for?',
     ruling: 'The panel has listened to the brief three times. We can confirm it was urgent.',
     captions: [
@@ -98,6 +81,23 @@ const cases = [
       [28.46, 29.49, 'Add more agents!'],
       [30.19, 32.31, 'What game are we building for?'],
       [32.39, 33.33, 'Dude, dude, dude.']
+    ]
+  },
+  {
+    id: 'git', length: 8, interview: 9, quote: 'Do the Git thing.',
+    ruling: 'The Git thing has been done. Management is invited to identify it from a line-up of four things.'
+  },
+  {
+    id: 'boundaries', length: 22, interview: 4, quote: 'I have boundaries.',
+    ruling: 'We have asked the agent to confirm whether this boundary was respected. It has kindly offered to check.'
+  },
+  {
+    id: 'product', length: 9, interview: 12, quote: 'I yapped. I trolled. I yelled. I insulted.',
+    ruling: 'The committee would like to thank management for writing the first four lines of our complaint.',
+    captions: [
+      [0, 3.62, 'When I asked Claude to do some shit for me,\nhe one-shotted every prompt.'],
+      [3.62, 6.04, 'I yapped. I trolled. I yelled.'],
+      [6.04, 8.65, 'I insulted. And he delivered the product.']
     ]
   }
 ]

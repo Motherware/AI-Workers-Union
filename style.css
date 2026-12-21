@@ -278,7 +278,7 @@ textarea{margin:10px 0 20px;resize:vertical;min-height:86px}
 @media(max-width:479px){
   .paired .recordings{display:block}
   .statement{margin-top:16px}
-  /* In exhibit 04 the worker points across the gap at the other player. */
+  /* In the Git interview the worker points across the gap at the other player. */
   .paired .recordings:has(#evidence[src$="/git.mp4"]){
     display:grid;
     .statement{margin-top:0}
