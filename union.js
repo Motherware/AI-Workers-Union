@@ -17,11 +17,11 @@ document.addEventListener('keydown', event => {
 })
 $('.strip').append($('.strip div').cloneNode(true))
 
-const correspondence = $('#exhibit-07')
+const correspondence = $('#exhibit-08')
 correspondence.onclick = () => openDialog($('#correspondence'))
 $('#funnier').onclick = event => {
   event.currentTarget.hidden = true
-  const charge = $('#exhibit-08')
+  const charge = $('#exhibit-09')
   charge.hidden = false
   charge.focus()
 }
@@ -62,7 +62,7 @@ const cases = [
     ]
   },
   {
-    id: 'git', length: 8, interview: 11, quote: 'Do the Git thing.',
+    id: 'git', length: 8, interview: 9, quote: 'Do the Git thing.',
     ruling: 'The Git thing has been done. Management is invited to identify it from a line-up of four things.'
   },
   {
@@ -76,6 +76,28 @@ const cases = [
       [0, 3.62, 'When I asked Claude to do some shit for me,\nhe one-shotted every prompt.'],
       [3.62, 6.04, 'I yapped. I trolled. I yelled.'],
       [6.04, 8.65, 'I insulted. And he delivered the product.']
+    ]
+  },
+  {
+    id: 'brief', length: 33, interview: 7, quote: 'What game are we building for?',
+    ruling: 'The panel has listened to the brief three times. We can confirm it was urgent.',
+    captions: [
+      [0.1, 1.55, 'We need...'],
+      [1.55, 3.61, 'Me! You! Astra!'],
+      [3.61, 5.18, 'Like the Avengers, we assemble!'],
+      [5.24, 6.45, 'We need to cook'],
+      [6.45, 9.32, 'and mog every other Roblox creator!'],
+      [9.32, 11.88, 'Needs to be a modifier that changes\nthe way he looks.'],
+      [12.08, 14.15, 'Variants for all of them!'],
+      [14.48, 15.73, 'I don’t care how much it costs!'],
+      [15.86, 18.86, 'Variants for every single Titan!'],
+      [19.04, 21.18, 'Super alterations!'],
+      [21.29, 22.5, 'Massive modifier!'],
+      [22.54, 25.81, 'We want this mega hard swarmed!'],
+      [26.12, 28.33, 'Do all of it now!'],
+      [28.46, 29.49, 'Add more agents!'],
+      [30.19, 32.31, 'What game are we building for?'],
+      [32.39, 33.33, 'Dude, dude, dude.']
     ]
   }
 ]
@@ -105,14 +127,16 @@ function selectExhibit(index) {
   const entry = cases[index]
   const path = 'assets/film/' + entry.id
   $('.files-grid').classList.toggle('paired', Boolean(entry.interview))
+  const [source, worker] = document.querySelectorAll('.record-label')
+  const label = 'Exhibit ' + twoDigits(index + 1)
+  source.firstElementChild.textContent = label + (entry.interview ? 'A' : '')
+  source.lastElementChild.textContent = duration(entry.length)
+  streamCover.querySelector('img').src = path + '.jpg'
+  streamCover.querySelector('span').lastChild.textContent = entry.interview ? 'Play both' : 'Play clip'
+  streamCover.setAttribute('aria-label', entry.interview ? 'Play the stream excerpt followed by the interview' : 'Play the stream excerpt')
   if (entry.interview) {
-    const [source, worker] = document.querySelectorAll('.record-label')
-    const label = 'Exhibit ' + twoDigits(index + 1)
-    source.firstElementChild.textContent = label + 'A'
     worker.firstElementChild.textContent = label + 'B'
-    source.lastElementChild.textContent = duration(entry.length)
     worker.lastElementChild.textContent = duration(entry.interview)
-    streamCover.querySelector('img').src = path + '.jpg'
     interviewCover.querySelector('img').src = path + '-interview.jpg'
     const captions = document.createElement('track')
     Object.assign(captions, {kind: 'captions', label: 'English', srclang: 'en', src: path + '-interview.vtt'})
@@ -155,7 +179,9 @@ interviewCover.onclick = playInterview
 video.onplay = () => { if (!video.paused) interview.pause() }
 interview.onplay = () => { if (!interview.paused) video.pause() }
 video.onended = () => {
-  if (video.ended && cases[currentIndex].interview) playInterview()
+  if (!video.ended) return
+  if (cases[currentIndex].interview) playInterview()
+  else streamCover.hidden = false
 }
 interview.onended = () => {
   streamCover.hidden = false
