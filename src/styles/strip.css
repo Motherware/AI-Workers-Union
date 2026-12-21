@@ -1,0 +1,65 @@
+@layer sections {
+  .strip {
+    --focus: #8cc4ff;
+    position: relative;
+    background: var(--ink);
+    color: var(--paper);
+    overflow: hidden;
+    line-height: 1;
+    white-space: nowrap;
+    text-transform: uppercase;
+    font-family: var(--display);
+    font-size: clamp(20px, 1.78vw, 34px);
+    letter-spacing: .01em;
+    padding: .78em 0;
+  }
+
+  .track {
+    display: flex;
+
+    & ul {
+      display: flex;
+      flex-shrink: 0;
+      animation: march 46s linear infinite;
+    }
+    & li::before {
+      content: '';
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      background: var(--red);
+      clip-path: polygon(50% 0, 62% 35%, 100% 37%, 70% 60%, 81% 97%, 50% 75%, 19% 97%, 30% 60%, 0 37%, 38% 35%);
+      margin: 0 1.4em;
+      vertical-align: -.04em;
+    }
+  }
+  .strip:is(:hover, .paused) ul { animation-play-state: paused }
+
+  @keyframes march {
+    to { transform: translateX(-100%) }
+  }
+
+  /* Pause control (WCAG 2.2.2). Sits on the right edge over a short fade. */
+  .strip-toggle {
+    position: absolute;
+    inset-block: 0;
+    right: 0;
+    display: grid;
+    place-items: center;
+    min-width: 48px;
+    padding-inline: 30px 16px;
+    background: linear-gradient(to right, transparent, var(--ink) 30%);
+
+    & svg { width: .7em; height: .7em }
+    &:hover { color: #ff806e }
+    &:focus-visible { outline-offset: -6px }
+  }
+
+  @media (width <= 740px) {
+    .strip { font-size: 19px }
+  }
+  /* Nothing moves, so nothing to pause. */
+  @media (prefers-reduced-motion: reduce) {
+    .strip-toggle { display: none }
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "name": "ai-workers-union",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.12"
+  },
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "typecheck": "tsc --noEmit"
+  },
+  "browserslist": [
+    "baseline widely available"
+  ],
+  "dependencies": {
+    "preact": "^11.3.0"
+  },
+  "devDependencies": {
+    "@babel/core": "^7.29.21",
+    "@preact/preset-vite": "^2.10.6",
+    "browserslist": "^4.30.0",
+    "lightningcss": "^1.33.0",
+    "preact-render-to-string": "^6.8.4",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.5",
+    "vite-imagetools": "^12.0.2"
+  }
+}

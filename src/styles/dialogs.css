@@ -1,0 +1,138 @@
+@layer dialogs {
+  dialog {
+    background: var(--paper);
+    border: 3px solid var(--ink);
+    color: var(--ink);
+    padding: 0;
+    width: min(94%, 620px);
+    max-width: none;
+    max-height: 92dvh;
+    overscroll-behavior: contain;
+
+    &::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: url(../assets/grain.svg);
+      opacity: .043;
+      pointer-events: none;
+      z-index: 5;
+    }
+    &::backdrop { background: rgb(15 13 9 / .74) }
+  }
+
+  /* Fade and lift in, and back out again. Display and overlay transition discretely. */
+  @media (prefers-reduced-motion: no-preference) {
+    dialog, dialog::backdrop {
+      transition: opacity .2s ease-out, translate .2s ease-out, display .2s allow-discrete, overlay .2s allow-discrete;
+      opacity: 0;
+    }
+    dialog { translate: 0 12px }
+    dialog[open], dialog[open]::backdrop { opacity: 1; translate: 0 }
+    @starting-style {
+      dialog[open], dialog[open]::backdrop { opacity: 0 }
+      dialog[open] { translate: 0 12px }
+    }
+  }
+
+  .paper { padding: 0 clamp(19px, 4vw, 36px) 32px }
+
+  .bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: var(--line);
+    margin-bottom: 26px;
+    gap: 12px;
+    min-height: 66px;
+
+    & b { font-size: 26px; font-weight: 900; letter-spacing: -.07em }
+    & b + .mono { margin-right: auto }
+    & button { padding: 10px; margin-right: -10px; font-size: 20px }
+    & button:hover { color: var(--red) }
+  }
+
+  .paper {
+    & h2 { font-size: clamp(38px, 7vw, 60px); margin-bottom: .35em }
+    & label, & legend { font-size: 16px; font-weight: 750; display: block; padding: 0; margin: 20px 0 6px }
+    & .button { font-size: 17px; gap: 1.25em; min-height: 2.9em }
+    & .actions { gap: 20px; flex-wrap: wrap }
+    & small { display: block; font-size: 14px; margin-top: 14px }
+  }
+
+  input[type='text'], textarea {
+    display: block;
+    border: var(--line);
+    width: 100%;
+    padding: .75em;
+    background: #fffdf6;
+    border-radius: 0;
+
+    &::placeholder { color: #6e6a62 }
+    &[aria-invalid='true'] { border-color: var(--red-text); box-shadow: inset 0 0 0 1px var(--red-text) }
+  }
+  .error {
+    color: var(--red-text);
+    font-size: 15px;
+    font-weight: 700;
+    &:not(:empty) { margin-top: 8px }
+  }
+
+  fieldset {
+    padding: 0;
+    border: none;
+    margin: 20px 0 24px;
+
+    & label { display: inline-flex; align-items: center; gap: 8px; margin: 5px 28px 0 0 }
+  }
+  input[type='radio'] { width: 19px; height: 19px; accent-color: var(--ink); margin: 0 }
+
+  /* Exhibit 08 */
+  #case-title {
+    font: 800 clamp(23px, 5vw, 32px)/1.12 Archivo, sans-serif;
+    text-transform: none;
+    letter-spacing: -.04em;
+    margin-bottom: .7em;
+  }
+  #correspondence {
+    & .bar span, & p { text-wrap: balance }
+    & .paper > p { margin-bottom: 1em }
+  }
+  .verdict {
+    padding-top: 1em;
+    border-top: 1px solid;
+    font-weight: 800;
+
+    & strong { display: block; color: var(--red-text); margin-bottom: .4em }
+  }
+  #exhibit-09 {
+    border: 2px solid var(--red-text);
+    padding: .65em .9em;
+    transform: rotate(-1.5deg);
+    animation: file .21s ease-out;
+
+    & h3 { margin: 0 0 .18em; color: var(--red-text); font: 400 1.35em/1.08 var(--display); text-transform: uppercase; letter-spacing: 0 }
+    & p { font-size: 16px }
+  }
+  @keyframes file {
+    from { scale: 1.18; opacity: .3 }
+  }
+
+  /* Membership card */
+  canvas { width: 100%; height: auto; margin-bottom: 20px }
+  #secretary { margin-bottom: 16px }
+  #issued canvas { touch-action: none; cursor: crosshair }
+
+  @media (width <= 740px) {
+    .paper { font-size: 16px; padding-bottom: 22px }
+    #secretary { min-height: 2.7em }
+    .bar { min-height: 54px; margin-bottom: 20px }
+    .bar .mono { font-size: 11px }
+    .paper .button { font-size: 16px; gap: .68em }
+    .paper .actions { gap: 15px }
+  }
+  @media (width <= 370px) {
+    .paper .button { font-size: 14px }
+    .paper .actions { gap: 12px }
+  }
+}

@@ -1,0 +1,86 @@
+@layer components {
+  .symbols { position: absolute; width: 0; height: 0 }
+  .diagonal { transform: rotate(-45deg) }
+
+  .mono {
+    font: 500 13px/1.4 Plex, monospace;
+    text-transform: uppercase;
+    letter-spacing: .03em;
+  }
+
+  /* Rough ink texture on display headings. */
+  .ink {
+    position: relative;
+    width: fit-content;
+
+    &::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background: var(--paper);
+      mask: url(../assets/grain.svg);
+      opacity: .125;
+    }
+  }
+
+  .actions, .button, .watch, .back {
+    display: flex;
+    align-items: center;
+  }
+  .actions { gap: 2.3vw }
+
+  .button {
+    display: inline-flex;
+    justify-content: center;
+    background: var(--ink);
+    color: var(--paper);
+    font-weight: 750;
+    letter-spacing: -.025em;
+    font-size: clamp(17px, 1.4vw, 24px);
+    min-height: 3.1em;
+    padding: .75em 1.25em;
+    gap: 1.55em;
+    transition: background-color .16s, color .16s;
+
+    & svg { transition: translate .16s }
+    &:hover svg { translate: 3px 0 }
+    &:hover svg.diagonal { translate: 2px -2px }
+
+    &.red, &:not(.red):hover { background: var(--red-button); color: white }
+    &.red:hover { background: var(--ink); color: white }
+    &:disabled { background: #716d65; cursor: default; color: #fff }
+    &:disabled:hover svg { translate: none }
+  }
+
+  .watch, .back, .text-link {
+    gap: .65em;
+    font-weight: 750;
+    font-size: clamp(16px, 1.25vw, 22px);
+    letter-spacing: -.025em;
+  }
+  .watch[href] svg {
+    border: 2px solid;
+    border-radius: 50%;
+    padding: .26em;
+    width: 1.6em;
+    height: 1.6em;
+  }
+  :is(.watch, .back, .text-link):hover {
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: .25em;
+  }
+
+  @media (width <= 1100px) {
+    .button { gap: .9em }
+    .actions { gap: 1.9vw }
+  }
+  @media (width <= 900px) {
+    .watch, .back { font-size: 15px }
+  }
+  @media (width <= 740px) {
+    .actions { gap: 4.5vw }
+    .text-link { font-size: 15px }
+  }
+}

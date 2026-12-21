@@ -1,0 +1,40 @@
+@layer utilities {
+  .sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  .skip {
+    position: fixed;
+    top: 10px;
+    left: 10px;
+    z-index: 10;
+    background: var(--paper);
+    padding: 1rem;
+    font-weight: 750;
+    translate: 0 -200%;
+
+    &:focus { translate: none }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      transition: none !important;
+      animation: none !important;
+    }
+  }
+
+  /* Windows high contrast and other forced-colour modes. */
+  @media (forced-colors: active) {
+    .button, .cover span, .film-toggle, .film-controls, .strip-toggle { border: 1px solid ButtonText }
+    .button:disabled { color: GrayText; border-color: GrayText }
+    .track li::before { background: CanvasText }
+    .film-controls input { background: CanvasText center / 100% 2px no-repeat }
+    .exhibit[aria-current='true'] { text-decoration: underline; text-decoration-thickness: 3px }
+    :focus-visible { outline-color: Highlight }
+  }
+}

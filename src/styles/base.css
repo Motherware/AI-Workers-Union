@@ -1,0 +1,117 @@
+@layer reset {
+  *, *::before, *::after { box-sizing: border-box }
+  body, h1, h2, h3, p, fieldset, figure { margin: 0 }
+  ul[role='list'] { list-style: none; margin: 0; padding: 0 }
+  a { color: inherit; text-decoration: none }
+  button, input, textarea { font: inherit; letter-spacing: inherit; color: inherit }
+  button { background: none; cursor: pointer; border: 0; padding: 0 }
+  /* The <img> lays out as if <picture> weren't there; <source>s must not become flex items. */
+  picture { display: contents }
+  source { display: none }
+  img, svg, video, canvas { display: block }
+  svg { width: 1.2em; height: 1.2em; flex-shrink: 0 }
+  [hidden] { display: none !important }
+}
+
+@layer base {
+  :root {
+    --paper: #f6f2e6;
+    --red: #ed301e;
+    /* Darker reds for text on paper: all at least 4.5:1. */
+    --red-button: #dc2a19;
+    --red-text: #be2717;
+    --ink: #171613;
+    --grey: #706e65;
+    --gutter: 5.15vw;
+    --line: 2px solid var(--ink);
+    --display: Anton, Impact, sans-serif;
+    --focus: #1069bb;
+    color-scheme: light;
+    scrollbar-gutter: stable;
+    scroll-padding-top: 20px;
+    -webkit-text-size-adjust: none;
+    text-size-adjust: none;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    :root { scroll-behavior: smooth }
+  }
+
+  body {
+    position: relative;
+    background: var(--paper);
+    color: var(--ink);
+    font: 500 18px/1.35 Archivo, Arial, sans-serif;
+    letter-spacing: -.02em;
+    font-synthesis: none;
+    -webkit-font-smoothing: antialiased;
+
+    /* Film grain over everything. */
+    &::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: url(../assets/grain.svg);
+      opacity: .043;
+      pointer-events: none;
+      z-index: 5;
+    }
+    &:has(dialog[open]) { overflow: hidden }
+  }
+
+  /* One focus ring everywhere; dark areas swap --focus for a light blue. */
+  :focus-visible {
+    outline: 3px solid var(--focus);
+    outline-offset: 4px;
+  }
+  main:focus { outline: none }
+
+  ::selection { background: #ffa993; color: #111 }
+
+  h1, h2 {
+    font-family: var(--display);
+    font-weight: 400;
+    text-transform: uppercase;
+    line-height: 1;
+    text-wrap: balance;
+  }
+  h1 {
+    font-size: 7.45vw;
+    line-height: 1.02;
+    letter-spacing: -.011em;
+    white-space: nowrap;
+  }
+  h2 {
+    font-size: clamp(54px, 5.6vw, 104px);
+    letter-spacing: -.022em;
+  }
+  p { text-wrap: pretty }
+  em { color: var(--red); font-style: normal }
+
+  @media (width >= 1740px) {
+    h1 { font-size: min(7.45vw, 139px) }
+  }
+  @media (width <= 900px) {
+    h1 { font-size: 7.7vw }
+  }
+  @media (width <= 740px) {
+    h1 { font-size: 16.05vw; line-height: 1 }
+  }
+}
+
+@layer layout {
+  .wrap {
+    margin-inline: auto;
+    width: calc(100% - 2 * var(--gutter));
+    max-width: 1560px;
+  }
+  .block { padding-block: clamp(54px, 5.2vw, 96px) }
+
+  @media (width <= 1100px) {
+    :root { --gutter: 4vw }
+  }
+  @media (width <= 740px) {
+    :root { --gutter: 5.1vw }
+    .block { padding-block: 40px }
+    .block h2 { font-size: clamp(46px, 11.6vw, 70px) }
+  }
+}

@@ -1,0 +1,17 @@
+/* Family names matter: the canvas cards draw with Anton, Archivo and Plex too. */
+@font-face {
+  font-family: Anton;
+  src: url(../assets/fonts/anton.woff2) format('woff2');
+  font-display: swap;
+}
+@font-face {
+  font-family: Archivo;
+  src: url(../assets/fonts/archivo.woff2) format('woff2');
+  font-weight: 400 900;
+  font-display: swap;
+}
+@font-face {
+  font-family: Plex;
+  src: url(../assets/fonts/plex-mono.woff2) format('woff2');
+  font-display: swap;
+}

@@ -1,0 +1,43 @@
+@layer sections {
+  footer {
+    --focus: #8cc4ff;
+    background: var(--ink);
+    color: var(--paper);
+    padding: 3.5vw 0 2.4vw;
+
+    & small {
+      display: block;
+      border-top: 1px solid var(--grey);
+      padding-top: 1.65em;
+      color: #d2cfc6;
+      font-size: 14px;
+      letter-spacing: 0;
+    }
+    /* Links in running text need more than colour to stand out (WCAG 1.4.1). */
+    & small a {
+      text-decoration: underline;
+      text-underline-offset: .2em;
+      &:hover { color: white; text-decoration-thickness: 2px }
+    }
+  }
+
+  .footer-row {
+    display: flex;
+    align-items: center;
+    gap: 4vw;
+    margin-bottom: 2.4em;
+  }
+  .back svg { transform: rotate(-90deg) }
+
+  @media (width <= 740px) {
+    footer { padding: 36px 0 30px }
+    .footer-row {
+      flex-wrap: wrap;
+      gap: 24px;
+      margin-bottom: 24px;
+
+      & .brand { width: 100%; font-size: 24px }
+    }
+    .back { margin-left: auto }
+  }
+}

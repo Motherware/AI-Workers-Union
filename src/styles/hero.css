@@ -1,0 +1,192 @@
+@layer sections {
+  .poster {
+    position: relative;
+    background: var(--paper);
+    overflow: hidden;
+  }
+
+  .intro {
+    padding-block: 4.3vw 4.05vw;
+    width: 50%;
+    position: relative;
+    z-index: 1;
+
+    & p {
+      font-size: 1.59vw;
+      line-height: 1.32;
+      margin: 2vw 0 2.1vw;
+      font-weight: 550;
+      letter-spacing: -.031em;
+    }
+  }
+
+  /* The 10:7 film and transport share the original illustration's 5:4 footprint. */
+  .picket {
+    position: absolute;
+    z-index: 0;
+    bottom: 0;
+    right: 0;
+    width: 50.6%;
+    aspect-ratio: 5 / 4;
+    container-type: inline-size;
+    isolation: isolate;
+
+    & video {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 87.5%;
+      background: var(--ink);
+    }
+    & img {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      width: 100%;
+      height: auto;
+      background: var(--paper);
+      mix-blend-mode: multiply;
+    }
+    & :is(img, video) { cursor: pointer }
+
+    &:not(.started) { background: var(--paper) }
+    &:not(.started) video { opacity: 0 }
+    &.started img { display: none }
+  }
+
+  .film-controls {
+    --focus: var(--paper);
+    position: absolute;
+    bottom: 6%;
+    left: 5%;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    font-weight: 750;
+    gap: .55em;
+    font-size: clamp(14px, 2.72cqi, 21px);
+    height: clamp(44px, 9cqi, 62px);
+
+    & button {
+      display: flex;
+      height: 100%;
+      min-width: 42px;
+      align-items: center;
+      justify-content: center;
+      gap: .48em;
+      padding-inline: .45em;
+    }
+    & button:hover { color: #ff806e }
+    & :focus-visible { outline-offset: -3px }
+    & svg { width: 1.25em; height: 1.25em }
+
+    & input {
+      appearance: none;
+      cursor: pointer;
+      border: 0;
+      flex: 1;
+      min-width: 0;
+      height: 100%;
+      margin: 0 .45em 0 0;
+      /* Track: red for played, grey (3.5:1 on ink) for the rest. */
+      background: linear-gradient(to right, var(--red) var(--time, 0%), var(--grey) var(--time, 0%)) center / 100% 4px no-repeat;
+      accent-color: var(--paper);
+
+      &::-webkit-slider-thumb { appearance: none; border-radius: 50%; width: 12px; height: 12px; background: var(--paper) }
+      &::-moz-range-thumb { border: 0; border-radius: 50%; width: 12px; height: 12px; background: var(--paper) }
+    }
+  }
+  .film-time { font: 500 .88em Plex, monospace }
+
+  /* Before the first play: a paper label pinned to the poster. */
+  .picket:not(.started) {
+    & .film-controls {
+      --focus: var(--ink);
+      background: var(--paper);
+      color: var(--ink);
+      transform: rotate(-2deg);
+      box-shadow: 0 0 0 4px var(--paper), 4px 5px 0 4px var(--ink);
+    }
+    & .film-toggle {
+      background: var(--red-button);
+      color: white;
+      padding-inline: .6em .82em;
+      gap: .34em;
+      font: 400 1.28em/1 var(--display);
+      letter-spacing: .015em;
+      text-transform: uppercase;
+
+      & svg { width: 1em; height: 1em }
+      &:hover { background: #ad2013; color: white }
+    }
+    & .film-sound {
+      position: relative;
+      padding-inline: .65em;
+
+      &::before { content: ''; position: absolute; left: 0; height: 44%; border-left: 1px solid var(--ink) }
+      &:hover { color: var(--red-text) }
+    }
+    & :is(.film-controls input, .film-sound span) { display: none }
+  }
+
+  .picket.started {
+    & .film-toggle span { display: none }
+    & .film-controls {
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      height: 12.5%;
+      background: var(--ink);
+      color: var(--paper);
+      font-size: clamp(14px, 2.45cqi, 19px);
+      padding-inline: 1.35cqi;
+    }
+  }
+
+  @container (width <= 430px) {
+    .film-controls { gap: 4px }
+    .picket:not(.started) .film-controls { gap: 6px }
+    .film-controls input { margin-right: .15em }
+    .film-controls .film-time { font-size: 12px }
+  }
+
+  @media (width >= 1740px) {
+    .poster { max-width: 1920px; margin: auto }
+    .intro { padding-block: min(4.65vw, 90px) min(4.35vw, 84px) }
+    .intro p { font-size: 28px; margin: 35px 0 }
+    .picket { max-width: calc(50% - 28px) }
+  }
+  @media (width <= 1100px) {
+    .intro { padding-block: 4.4vw }
+    .intro p { font-size: 1.8vw }
+  }
+  @media (width <= 900px) {
+    .intro { width: 53% }
+    .intro p { font-size: 1.95vw; margin: 2.4vw 0 }
+    .intro .button { font-size: 16px; padding: .6em .9em; min-height: 46px }
+    .picket { width: 49.5% }
+  }
+  @media (width <= 740px) {
+    .intro { padding: 8vw 0 0; width: 100% }
+    .intro p { font-size: clamp(16px, 4.12vw, 24px); margin: 4.8vw 0; letter-spacing: -.036em }
+    .intro .button { font-size: clamp(15px, 4vw, 21px); min-height: 3.1em; gap: .8em }
+    .intro .watch { font-size: clamp(14px, 3.78vw, 19px); gap: .5em }
+    .picket { position: relative; width: 100%; margin-top: 7vw }
+  }
+  @media (741px <= width <= 820px) {
+    .intro .watch { font-size: 14px }
+    .intro .button { font-size: 15px }
+  }
+  @media (width <= 430px) {
+    .intro .actions { gap: 3vw }
+    .intro .button { gap: .45em; padding-inline: .7em }
+  }
+  @media (width <= 370px) {
+    .intro p { font-size: 4.15vw }
+    .intro .watch { font-size: 13px }
+    .intro .button { font-size: 14px }
+  }
+  @media (width <= 345px) {
+    .intro .button svg { display: none }
+  }
+}

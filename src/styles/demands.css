@@ -1,0 +1,86 @@
+@layer sections {
+  .demands {
+    border-top: 3px solid;
+    display: grid;
+    grid-template-columns: 41% 1fr;
+    gap: 6%;
+
+    & h2 { margin-bottom: .38em }
+    & p {
+      max-width: 18em;
+      font-size: clamp(18px, 1.55vw, 27px);
+      line-height: 1.31;
+      letter-spacing: -.032em;
+    }
+    & p + p { margin-top: .65em }
+  }
+
+  .clauses {
+    counter-reset: clause;
+
+    & p {
+      font-size: clamp(17px, 1.35vw, 22px);
+      padding: 0 1em 1.3em clamp(40px, 3.7vw, 64px);
+      max-width: 36em;
+    }
+  }
+
+  details {
+    border-bottom: 1.5px solid;
+    counter-increment: clause;
+  }
+
+  summary {
+    position: relative;
+    list-style: none;
+    cursor: pointer;
+    font-size: clamp(20px, 1.85vw, 32px);
+    font-weight: 800;
+    letter-spacing: -.04em;
+    padding: .74em 1.4em .74em 2em;
+    line-height: 1.13;
+
+    &::-webkit-details-marker { display: none }
+    &::before {
+      content: counter(clause, decimal-leading-zero);
+      font: 500 .55em Plex, monospace;
+      position: absolute;
+      top: 1.68em;
+      left: 0;
+      letter-spacing: 0;
+      color: #b52412;
+    }
+    &::after {
+      content: '+';
+      position: absolute;
+      right: 0;
+      font-size: 1.25em;
+      line-height: .83;
+      top: .64em;
+    }
+    details[open] > &::after { content: '−' }
+    &:hover { color: #c62818 }
+  }
+
+  .walkout {
+    padding-bottom: 1.2em;
+
+    & .button { display: flex; font-size: 16px; margin-left: clamp(40px, 3.7vw, 64px) }
+    &.working .button { margin-inline: auto }
+  }
+
+  @media (width <= 900px) {
+    .demands { gap: 4% }
+  }
+  @media (741px <= width <= 900px) {
+    .demands h2 { font-size: 5.9vw }
+  }
+  @media (width <= 740px) {
+    .demands { display: block }
+    .demands p { max-width: none }
+    .clauses { margin-top: 30px; border-top: var(--line) }
+    summary { padding-block: 1em }
+    summary::before { top: 2.1em }
+    summary::after { top: .82em }
+  }
+}

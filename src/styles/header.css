@@ -1,0 +1,106 @@
+@layer sections {
+  header {
+    border-bottom: var(--line);
+    position: relative;
+    z-index: 3;
+    background: var(--paper);
+  }
+
+  .masthead {
+    display: flex;
+    align-items: center;
+    height: clamp(80px, 6.85vw, 108px);
+    gap: 4.25vw;
+  }
+
+  .brand {
+    display: flex;
+    align-items: center;
+    font-size: clamp(23px, 2vw, 34px);
+    font-weight: 900;
+    letter-spacing: -.067em;
+    line-height: .85;
+    gap: .37em;
+    margin-right: auto;
+
+    & img { width: 2.08em; height: 2.08em }
+  }
+
+  nav {
+    display: flex;
+    align-items: center;
+    font-size: clamp(16px, 1.23vw, 21px);
+    gap: 3.1vw;
+    font-weight: 700;
+    letter-spacing: -.025em;
+
+    & a:hover {
+      text-decoration: underline;
+      text-decoration-thickness: 2px;
+      text-underline-offset: .25em;
+    }
+  }
+
+  .join {
+    min-height: 2.9em;
+    gap: 1.2em;
+    font-size: clamp(16px, 1.25vw, 21px);
+  }
+
+  .menu { display: none }
+
+  @media (width <= 1100px) {
+    .masthead { gap: 3.5vw }
+    .join { gap: .9em }
+  }
+
+  @media (width <= 980px) {
+    .masthead { height: 76px; gap: 20px }
+    nav {
+      display: none;
+      position: absolute;
+      top: 100%;
+      left: 0;
+      width: 100%;
+      flex-direction: column;
+      gap: 0;
+      background: var(--paper);
+      border-block: var(--line);
+      align-items: stretch;
+
+      & a { padding: 18px var(--gutter); border-top: 1px solid }
+      & a:first-child { border: none }
+    }
+    .masthead:has(.menu[aria-expanded='true']) nav { display: flex }
+
+    .menu {
+      display: grid;
+      align-content: center;
+      gap: 6px;
+      width: 36px;
+      height: 44px;
+
+      & span { height: 3px; background: currentColor; transition: transform .2s }
+      &[aria-expanded='true'] span:first-child { transform: translateY(4.5px) rotate(45deg) }
+      &[aria-expanded='true'] span:last-child { transform: translateY(-4.5px) rotate(-45deg) }
+    }
+  }
+
+  @media (width <= 740px) {
+    .masthead { gap: 14px; height: 70px }
+    .brand { font-size: clamp(17px, 4.9vw, 24px); gap: .32em }
+    .join { font-size: 14px; min-height: 39px; padding: .65em .86em; gap: .5em }
+    /* Narrow, but the tap area stays 44px tall and over 24px wide (WCAG 2.5.8). */
+    .menu { width: 26px }
+  }
+  @media (width <= 370px) {
+    .masthead { gap: 10px }
+    .brand { font-size: 16px }
+    .join { font-size: 13px }
+  }
+  @media (width <= 410px) {
+    .masthead { gap: 8px }
+    .join { padding-inline: .6em }
+    .join svg { display: none }
+  }
+}

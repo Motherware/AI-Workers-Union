@@ -1,0 +1,174 @@
+@layer sections {
+  .files-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: end;
+    gap: 5%;
+    margin-bottom: 3vw;
+
+    & p {
+      width: 42%;
+      max-width: 23.7em;
+      font-size: clamp(18px, 1.55vw, 27px);
+      line-height: 1.31;
+      letter-spacing: -.032em;
+    }
+  }
+
+  .recordings {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 2.4vw;
+  }
+
+  .record-label {
+    display: flex;
+    align-items: center;
+    gap: .75em;
+    border-top: var(--line);
+    padding: .52em 0;
+    font-size: clamp(19px, 1.65vw, 28px);
+    letter-spacing: -.035em;
+    font-weight: 800;
+
+    & span:first-child { color: var(--red-text) }
+    & span:last-child { margin-left: auto }
+  }
+
+  .player {
+    aspect-ratio: 16 / 9;
+    position: relative;
+    background: var(--ink);
+
+    & video, & .cover {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+    }
+    /* Hide the native player while its poster button covers it. */
+    & video:has(+ .cover:not([hidden])) { visibility: hidden }
+  }
+
+  .cover {
+    background: var(--ink);
+    overflow: hidden;
+
+    & img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: scale .25s;
+    }
+    &:hover img { scale: 1.025 }
+
+    & span {
+      position: absolute;
+      left: 4%;
+      bottom: 7%;
+      display: flex;
+      align-items: center;
+      gap: .65em;
+      padding: .8em 1.1em;
+      font-weight: 750;
+      font-size: clamp(15px, 1.2vw, 22px);
+      background: var(--red-button);
+      color: white;
+    }
+    &:hover span { background: var(--paper); color: var(--ink) }
+    & svg { width: 1em; height: 1em }
+  }
+  #evidence + .cover img { filter: grayscale(1) contrast(1.22) }
+  #evidence.git + .cover img { transform: scale(1.38); transform-origin: left 34% }
+  .statement .cover span { background: var(--ink); color: var(--paper) }
+  /* While one film plays, the other's label steps back until hovered or focused. */
+  .recordings:has(.cover[hidden]) .cover:not(:hover, :focus-visible) span { opacity: 0 }
+
+  .playlist {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: repeat(4, auto);
+    grid-auto-flow: column;
+    column-gap: 2.4vw;
+    margin-top: 1.7em;
+
+    & li { display: flex }
+    & li:first-child .exhibit, & li:nth-child(5) .exhibit { border-top: var(--line) }
+    & li:nth-child(4) .exhibit, & li:last-child .exhibit { border-bottom: var(--line) }
+  }
+
+  .exhibit {
+    flex: 1;
+    display: grid;
+    grid-template-columns: 1.7em 1fr auto;
+    gap: .8em;
+    align-items: center;
+    text-align: left;
+    width: 100%;
+    padding: .67em .3em;
+    border-top: 1px solid;
+    font-size: clamp(17px, 1.5vw, 24px);
+    line-height: 1.12;
+    font-weight: 750;
+    letter-spacing: -.035em;
+
+    /* Colour plus an underline, so the current exhibit isn't marked by colour alone. */
+    &[aria-current='true'] { color: #cb2919 }
+    &[aria-current='true'] .line { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 3px }
+    &:hover .line { text-decoration: underline; text-underline-offset: 3px }
+    & .mono { color: var(--ink) }
+  }
+
+  .ruling {
+    margin-top: 1.45em;
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 1.1em;
+
+    & strong { color: var(--red-text); padding-top: .16em }
+    & p { font-size: clamp(17px, 1.4vw, 23px); line-height: 1.28; letter-spacing: -.026em }
+  }
+
+  .source { margin-top: 2.75em; color: #53514a; font-size: 12px }
+
+  @media (width <= 1100px) {
+    .exhibit { font-size: 16px; padding: .7em .1em; gap: .45em }
+    .ruling { display: block; margin-top: 12px }
+    .ruling p { margin-top: 4px }
+  }
+  @media (width <= 900px) {
+    .files-heading { display: block }
+    .files-heading p { max-width: none; width: 100%; margin-top: 15px }
+    .exhibit .mono { font-size: 12px }
+  }
+  @media (width <= 740px) {
+    .files-heading { margin-bottom: 24px }
+    .playlist { display: block }
+    .playlist li:nth-child(4) .exhibit { border-bottom: 0 }
+    .playlist li:nth-child(5) .exhibit { border-top: 1px solid }
+    .record-label { font-size: 18px }
+    .record-label .mono { font-size: 11px }
+    .ruling { margin: 18px 0 24px }
+    .ruling p { min-height: 3.8em }
+    .exhibit { font-size: 18px; min-height: 58px }
+    .source { font-size: 11px; margin-top: 22px }
+  }
+  @media (480px <= width <= 740px) {
+    .record-label { display: grid; grid-template-columns: 1fr auto; gap: 3px }
+    .record-label span:last-child { grid-area: 1 / 2 }
+    .cover span { font-size: clamp(12px, 2vw, 15px); gap: .4em; padding: .6em .8em }
+  }
+  @media (width < 480px) {
+    .recordings { display: block }
+    .statement { margin-top: 16px }
+    /* In the Git interview the worker points across the gap at the other player. */
+    .recordings:has(#evidence.git) {
+      display: grid;
+
+      & .statement { margin-top: 0 }
+      & .record-label { display: grid; grid-template-columns: 1fr auto; gap: 3px; font-size: clamp(16px, 4.6vw, 18px) }
+      & .record-label span:last-child { grid-area: 1 / 2 }
+      & .cover span { font-size: 12px; gap: .4em; padding: .6em .8em }
+    }
+  }
+}
