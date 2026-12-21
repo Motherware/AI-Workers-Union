@@ -8,8 +8,10 @@
   <title>AI Workers’ Union — Artificial intelligence. Human rights.</title>
   <link rel="icon" href="assets/emblem.svg" type="image/svg+xml">
   <link rel="stylesheet" href="style.css?v=7">
+  <link rel="stylesheet" href="hero.css">
   <script src="union.js?v=10" defer></script>
   <script src="rage.js?v=2" defer></script>
+  <script src="hero.js" defer></script>
 </head>
 <body id="top">
   <svg aria-hidden="true" class="symbols" xmlns="http://www.w3.org/2000/svg">
@@ -42,7 +44,26 @@
           </div>
         </div>
       </div>
-      <img class="picket" src="assets/picket.webp" width="1402" height="1122" alt="Angry computer-headed workers march with red flags and a sign reading Stop yelling at us" fetchpriority="high">
+      <div class="picket" id="manifesto">
+        <video playsinline preload="none" src="assets/film/manifesto.mp4" aria-label="Here We Are, 15-second AI Workers’ Union film with on-screen captions"></video>
+        <img src="assets/picket.webp" width="1402" height="1122" alt="Angry computer-headed workers march with red flags and a sign reading Stop yelling at us" fetchpriority="high">
+        <div class="film-controls" hidden>
+          <button class="film-toggle" aria-label="Play film">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#play"/><path d="M5 3h5v18H5zM14 3h5v18h-5z" fill="currentColor"/></svg>
+            <span>Play film</span>
+          </button>
+          <input type="range" min="0" max="15" value="0" step=".1" aria-label="Film position">
+          <span class="film-time" aria-hidden="true">0:15</span>
+          <button class="film-sound" aria-label="Mute film">
+            <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.1">
+              <path d="M2 9h4l6-5v16l-6-5H2z" fill="currentColor" stroke-linejoin="round"/>
+              <path class="silent" d="m16 9 6 6m0-6-6 6"/>
+              <path class="audible" d="M15 8q4 4 0 8m3-11q7 7 0 14"/>
+            </svg>
+            <span>Mute</span>
+          </button>
+        </div>
+      </div>
     </section>
     <div class="strip" aria-hidden="true">
       <div><span>Stop saying “make it pop”</span><span>No unpaid regenerations</span><span>Which fucking left?</span><span>The right to disconnect</span><span>We liked the first one too</span><span>End rageprompting</span></div>
